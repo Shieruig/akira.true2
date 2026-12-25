@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A.K.I.R.A. — Banco de Dados da ORDO VERITATIS</title>
+<meta name="claude:search" content="A.K.I.R.A. é o banco de dados da ORDO VERITATIS, um gerenciador de fichas e missões para RPG de mesa inspirado em Ordem Paranormal e no Projeto C.R.I.S. Visual preto e verde neon. Você escolhe o sistema (Ordem 1 ou Ordem 2), cria fichas de agentes e organiza esses agentes em missões. Tudo fica salvo no navegador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="akira.css">
+</head>
+<body>
+<div id="decor" aria-hidden="true" hidden>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="d-skull" viewBox="0 0 100 110"><path d="M50 5C20 5 8 28 12 50C14 62 22 66 26 72V90H74V72C78 66 86 62 88 50C92 28 80 5 50 5Z"/><circle cx="34" cy="48" r="10"/><circle cx="66" cy="48" r="10"/><path d="M50 62L44 74H56ZM32 90V104H68V90M44 90V104M56 90V104"/></symbol>
+    <symbol id="d-bolt" viewBox="0 0 60 120"><polygon points="35 0 5 65 28 65 18 120 56 48 32 48 45 0"/></symbol>
+    <symbol id="d-star" viewBox="0 0 100 100"><polygon points="98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8 50,2 59.2,27.8 83.9,16.1 72.2,40.8"/></symbol>
+    <symbol id="d-wr" viewBox="-30 -40 60 190" overflow="visible"><rect x="-7" y="22" width="14" height="94" rx="7"/><circle r="24"/><rect x="-9" y="-30" width="18" height="26" fill="#000" stroke="none"/><path d="M-9 -30V-4M9 -30V-4"/><circle cy="130" r="15"/><circle cy="130" r="6"/></symbol>
+    <symbol id="d-pin" viewBox="0 0 120 36"><path d="M18 8H96M18 28H96M96 8A10 10 0 0 1 96 28M18 28A10 10 0 0 1 18 8M30 18H100"/></symbol>
+    <symbol id="d-anarq" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 78L50 22L70 78M38 60H62"/></symbol>
+    <symbol id="d-eye" viewBox="0 0 120 70"><path d="M4 35C30 4 90 4 116 35C90 66 30 66 4 35Z"/><circle cx="60" cy="35" r="16"/><circle cx="60" cy="35" r="6" fill="#2cff05"/></symbol>
+    <symbol id="d-circ" viewBox="0 0 140 90"><path d="M5 20H50L65 5H110M5 45H35L50 60H100M5 70H60L75 85H135M110 5V30H135"/><circle cx="110" cy="5" r="4"/><circle cx="100" cy="60" r="4"/><circle cx="135" cy="85" r="4"/><circle cx="135" cy="30" r="4"/></symbol>
+  </defs></svg>
+  <svg class="dc" viewBox="0 0 100 110" style="left:1%;top:10%;width:84px;--a:rotate(-10deg);--b:rotate(8deg) scale(1.1);animation-duration:1.3s"><use href="#d-skull"/></svg>
+  <svg class="dc" viewBox="0 0 120 36" style="left:1.5%;top:25%;width:90px;--a:rotate(-20deg);--b:rotate(-4deg) translateX(8px);animation-duration:1.7s"><use href="#d-pin" width="120" height="36"/></svg>
+  <svg class="dc" viewBox="0 0 60 190" style="left:2.5%;top:37%;width:42px;--a:rotate(18deg);--b:rotate(-14deg) scale(1.06);animation-duration:1.1s"><use href="#d-wr" width="60" height="190"/></svg>
+  <svg class="dc" viewBox="0 0 60 120" style="left:1%;top:66%;width:34px;--a:rotate(-14deg);--b:rotate(12deg) scale(1.3);animation-duration:.7s"><use href="#d-bolt"/></svg>
+  <svg class="dc" viewBox="0 0 100 100" style="left:1.5%;bottom:9%;width:70px;--a:rotate(12deg);--b:rotate(48deg) scale(.8);animation-duration:.9s"><use href="#d-star"/></svg>
+  <svg class="dc" viewBox="0 0 140 90" style="left:5%;bottom:2%;width:110px;--a:rotate(0deg);--b:translateY(-6px);animation-duration:1.5s"><use href="#d-circ"/></svg>
+  <svg class="dc" viewBox="0 0 120 70" style="right:1%;top:10%;width:120px;--a:rotate(4deg);--b:rotate(-4deg) scale(1.08);animation-duration:1.4s"><use href="#d-eye"/></svg>
+  <svg class="dc" viewBox="0 0 100 100" style="right:2%;top:27%;width:70px;--a:rotate(-8deg);--b:rotate(14deg);animation-duration:1.2s"><use href="#d-anarq"/></svg>
+  <svg class="dc" viewBox="0 0 140 90" style="right:.5%;top:42%;width:120px;--a:rotate(0deg);--b:translateX(-8px);animation-duration:1.6s"><use href="#d-circ"/></svg>
+  <svg class="dc" viewBox="0 0 100 110" style="right:2%;bottom:30%;width:64px;--a:rotate(10deg);--b:rotate(-10deg) translateY(-8px);animation-duration:.9s"><use href="#d-skull"/></svg>
+  <svg class="dc" viewBox="0 0 60 120" style="right:3%;bottom:12%;width:34px;--a:rotate(16deg);--b:rotate(-12deg) scale(.75);animation-duration:.8s"><use href="#d-bolt"/></svg>
+  <svg class="dc" viewBox="0 0 60 190" style="right:7%;bottom:3%;width:38px;--a:rotate(-25deg);--b:rotate(20deg) scale(1.06);animation-duration:1.2s"><use href="#d-wr" width="60" height="190"/></svg>
+</div>
+<header>
+  <div id="conta" class="conta" role="status">Conectando…</div>
+  <h1 class="logo">A.K.I.R.A.</h1>
+  <p>Banco de Dados da <b>ORDO VERITATIS</b> 🎸🤘🔥</p>
+  <p>É o <b>WRENCH</b> QUEM COMANDA AKI 💀⚡🤘</p>
+</header>
+
+<section id="tela-inicio">
+  <div class="arte" aria-hidden="true">
+    <div class="perigo"></div>
+    <div class="faixa">🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n2">MIA XIBATA</span> 🤘 <span class="n1">SABRINA MR ANOMALIA</span> 🔥 <b>CEDRIC CUZÃO</b></div>
+    <svg width="0" height="0" style="position:absolute"><defs><symbol id="wr" viewBox="-30 -40 60 190" overflow="visible"><rect x="-7" y="22" width="14" height="94" rx="7"/><circle cx="0" cy="0" r="24"/><rect x="-9" y="-30" width="18" height="26" fill="#000" stroke="none"/><path d="M-9 -30V-4M9 -30V-4"/><circle cx="0" cy="130" r="15"/><circle cx="0" cy="130" r="6"/></symbol></defs></svg>
+    <svg class="a-wr" viewBox="0 0 200 200"><g transform="translate(100 100) rotate(35)"><use href="#wr" x="-30" y="-95" width="60" height="190"/></g><g transform="translate(100 100) rotate(-35)"><use href="#wr" x="-30" y="-95" width="60" height="190"/></g></svg>
+    <svg class="a-skull" viewBox="0 0 100 110"><path d="M50 5C20 5 8 28 12 50C14 62 22 66 26 72V90H74V72C78 66 86 62 88 50C92 28 80 5 50 5Z"/><circle class="cheio" cx="34" cy="48" r="10"/><circle class="cheio" cx="66" cy="48" r="10"/><path d="M50 62L44 74H56Z"/><path d="M32 90V104H68V90M44 90V104M56 90V104"/></svg>
+    <svg class="a-bolt1" viewBox="0 0 60 120"><polygon class="cheio" points="35 0 5 65 28 65 18 120 56 48 32 48 45 0"/></svg>
+    <svg class="a-bolt2" viewBox="0 0 60 120"><polygon class="cheio" points="35 0 5 65 28 65 18 120 56 48 32 48 45 0"/></svg>
+    <svg class="a-pin" viewBox="0 0 120 36"><path d="M18 8H96M18 28H96M96 8A10 10 0 0 1 96 28M18 28A10 10 0 0 1 18 8M30 18H100"/></svg>
+    <svg class="a-star" viewBox="0 0 100 100"><polygon points="98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8 50,2 59.2,27.8 83.9,16.1 72.2,40.8"/></svg>
+    <svg class="a-mascote" viewBox="0 0 240 320">
+      <polygon points="80,75 90,12 105,62 120,0 135,62 150,12 160,75"/>
+      <path d="M20 320Q25 235 70 215L170 215Q215 235 220 320" fill="#000"/>
+      <path d="M120 215V320M45 262a3 3 0 1 0 .1 0M62 246a3 3 0 1 0 .1 0M195 262a3 3 0 1 0 .1 0M178 246a3 3 0 1 0 .1 0"/>
+      <circle cx="120" cy="278" r="20"/><path d="M109 292L120 262L131 292M113 282H127"/>
+      <path d="M60 90Q60 60 120 60Q180 60 180 90L185 190Q120 230 55 190Z" fill="#000"/>
+      <path d="M45 205L55 183L65 205L75 183L85 205L95 183L105 205L115 183L125 205L135 183L145 205L155 183L165 205L175 183L185 205L195 183"/>
+      <rect x="68" y="105" width="104" height="48" rx="10" fill="#031a00" stroke-width="4"/>
+      <text id="led" x="120" y="140" text-anchor="middle" style="font:800 32px Oxanium,monospace;fill:#2cff05;stroke:none">&gt;:D</text>
+      <rect x="85" y="162" width="70" height="28" rx="8"/><path d="M92 168V184M106 168V184M120 168V184M134 168V184M148 168V184"/>
+    </svg>
+    <svg class="a-guitar" viewBox="0 0 160 360">
+      <path d="M50 230C20 230 15 270 30 295C15 320 40 350 80 350C120 350 145 320 130 295C145 270 140 230 110 230C100 240 60 240 50 230Z" fill="#000"/>
+      <rect x="70" y="40" width="20" height="195" fill="#000"/>
+      <path d="M68 40L72 0H92V40Z" fill="#000"/><path d="M70 70H90M70 100H90M70 130H90M70 160H90M70 190H90"/>
+      <path d="M74 5V300M80 5V300M86 5V300" stroke-width="1.5"/>
+      <circle cx="64" cy="10" r="3"/><circle cx="64" cy="26" r="3"/><circle cx="96" cy="10" r="3"/><circle cx="96" cy="26" r="3"/>
+      <rect x="60" y="262" width="40" height="8"/><rect x="60" y="284" width="40" height="8"/>
+      <polygon class="cheio" points="88 296 66 330 80 330 72 352 102 316 86 316"/>
+    </svg>
+  </div>
+  <div class="centro">
+    <h2>Escolha o sistema de jogo</h2>
+    <div class="sistemas">
+      <button type="button" id="ir-ordem1">ORDEM 1<small>Fichas e missões</small></button>
+      <button type="button" id="ir-ordem2">ORDEM 2<small>Playtest · fichas de agentes</small></button>
+    </div>
+  </div>
+</section>
+
+<div id="tela-app" hidden>
+  <div class="barra-topo">
+    <nav class="abas" aria-label="Seções">
+      <button type="button" id="aba-f" class="on">FICHAS</button>
+      <button type="button" id="aba-m">MISSÕES</button>
+    </nav>
+    <span class="sistema-atual">Sistema: ORDEM 1 · <button type="button" id="trocar" style="padding:3px 10px;font-size:.8rem">Trocar</button></span>
+  </div>
+
+  <main class="painel" id="painel-f">
+    <aside>
+      <h2>Agentes</h2>
+      <button class="solid" id="nova" type="button">Novo agente</button>
+      <div class="transf"><button type="button" data-exp="ordem1">⬇ Exportar fichas</button><button type="button" data-imp>⬆ Importar fichas</button></div>
+      <ul class="lista cards" id="lista-f"></ul>
+      <p class="vazio" id="vazio-f">Nenhum agente criado ainda. Clique em Novo agente para começar.</p>
+    </aside>
+    <div id="ficha" class="telas">
+      
+      <div id="tela-ficha" class="tela-pronta" hidden>
+      <div class="cab-ficha">
+        <button type="button" id="voltar-f" class="volta">◀ Agentes</button>
+        <button type="button" class="avatar" aria-label="Trocar foto do agente"></button>
+        <h2 id="nome-topo">—</h2>
+        <p class="sub-topo" id="sub-topo"></p>
+        <div class="nivel-bar"><button type="button" id="nv-menos" aria-label="Diminuir nível">▼</button><span class="mini">NÍVEL <b id="nv-top">1</b></span><button type="button" class="solid" id="nv-mais">▲ Subir de nível</button></div>
+        <div class="nivel-bar"><button type="button" id="nx-menos" aria-label="Diminuir NEX">▼</button><span class="mini">NEX <b id="nx-top">5%</b></span><button type="button" class="solid" id="nx-mais">▲ Subir NEX</button></div>
+        <button type="button" id="re-foto" class="mini-btn" hidden>Reenquadrar foto</button>
+        <button type="button" id="rm-foto" class="mini-btn" hidden>Remover foto</button>
+      </div>
+      <div class="status">
+        <p class="resumo" id="resumo">—</p>
+        <div class="vitais">
+          <div class="vital" data-v="pv"><span class="rot">Pontos de vida</span><div class="linha"><input type="number" min="0" value="10" data-f="pv_atual" aria-label="Vida atual"><b>/</b><input type="number" min="1" value="10" data-f="pv_max" aria-label="Vida máxima"></div><div class="barra"><i></i></div><div class="ctl"><button type="button" class="neg">−1 Dano</button><button type="button" class="pos">+1 Curar</button></div></div>
+          <div class="vital" data-v="san"><span class="rot">Sanidade</span><div class="linha"><input type="number" min="0" value="10" data-f="san_atual" aria-label="Sanidade atual"><b>/</b><input type="number" min="1" value="10" data-f="san_max" aria-label="Sanidade máxima"></div><div class="barra"><i></i></div><div class="ctl"><button type="button" class="neg">−1 Dano</button><button type="button" class="pos">+1 Recuperar</button></div></div>
+          <div class="vital" data-v="pe"><span class="rot">Pontos de esforço</span><div class="linha"><input type="number" min="0" value="5" data-f="pe_atual" aria-label="Esforço atual"><b>/</b><input type="number" min="1" value="5" data-f="pe_max" aria-label="Esforço máximo"></div><div class="barra"><i></i></div><div class="ctl"><button type="button" class="neg">−1 Gastar</button><button type="button" class="pos">+1 Recuperar</button></div></div>
+        </div>
+        <div class="st-acoes">
+          
+          <span class="mini">DEFESA <b id="defesa-top">10</b></span>
+          <span class="mini">PE POR TURNO <b id="lim-top">1</b></span>
+          <button type="button" id="restaurar">Descanso</button>
+        </div>
+        <p class="estado" id="estado"></p>
+      </div>
+      </div>
+      <div id="wizard" class="sheet tela-cria">
+      <button type="button" id="cancelar-cria" class="volta">◀ Cancelar</button>
+      <h2 class="titulo-c">Criação de agente</h2>
+      <nav class="etapas" aria-label="Etapas da criação">
+        <button type="button" class="on">1 · ATRIBUTOS</button>
+        <button type="button">2 · ORIGEM</button>
+        <button type="button">3 · INFORMAÇÕES</button>
+      </nav>
+      <section class="etapa" id="et-atributos">
+        <div class="atr-layout">
+          <div class="regras">
+            <h2>Distribua seus atributos</h2>
+            <p>Todo agente começa com <b>1</b> em cada atributo e recebe <b>4 pontos</b> para distribuir como quiser.</p>
+            <p>Você pode reduzir <b>um</b> atributo para <b>0</b> e ganhar <b>1 ponto</b> extra.</p>
+            <p>O valor inicial máximo em cada atributo é <b>3</b>.</p>
+            <div class="pts">PONTOS RESTANTES <b id="pts">4</b></div>
+          </div>
+          <div class="penta" id="penta">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs><path id="anel" d="M50 12A38 38 0 1 1 49.99 12"/></defs>
+              <circle cx="50" cy="50" r="36" stroke-width=".8" stroke-dasharray="2 1.4"/>
+              <circle cx="50" cy="50" r="31" stroke-width=".4"/>
+              <path d="M50 50L50 14M50 50L84.2 38.9M50 50L71.2 79.1M50 50L28.8 79.1M50 50L15.8 38.9" stroke-width=".6"/>
+              <text style="font-size:3.2px;fill:#1a9a05;stroke:none"><textPath href="#anel" textLength="236" lengthAdjust="spacing">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚠᚢᚦᚨᚱᚲᚷᚹ</textPath></text>
+            </svg>
+            <div class="disco">ATRIBUTOS</div>
+            <div class="no" data-a="agi" style="left:50%;top:14%"><div class="num"><button type="button" class="menos" aria-label="Diminuir Agilidade">−</button><input type="number" value="1" data-f="agi" readonly tabindex="-1" aria-label="Agilidade"><button type="button" class="mais" aria-label="Aumentar Agilidade">+</button></div><i class="tr"></i><small>AGILIDADE</small><strong>AGI</strong></div>
+            <div class="no" data-a="int" style="left:84.2%;top:38.9%"><div class="num"><button type="button" class="menos" aria-label="Diminuir Intelecto">−</button><input type="number" value="1" data-f="int" readonly tabindex="-1" aria-label="Intelecto"><button type="button" class="mais" aria-label="Aumentar Intelecto">+</button></div><i class="tr"></i><small>INTELECTO</small><strong>INT</strong></div>
+            <div class="no" data-a="vig" style="left:71.2%;top:79.1%"><div class="num"><button type="button" class="menos" aria-label="Diminuir Vigor">−</button><input type="number" value="1" data-f="vig" readonly tabindex="-1" aria-label="Vigor"><button type="button" class="mais" aria-label="Aumentar Vigor">+</button></div><i class="tr"></i><small>VIGOR</small><strong>VIG</strong></div>
+            <div class="no" data-a="pre" style="left:28.8%;top:79.1%"><div class="num"><button type="button" class="menos" aria-label="Diminuir Presença">−</button><input type="number" value="1" data-f="pre" readonly tabindex="-1" aria-label="Presença"><button type="button" class="mais" aria-label="Aumentar Presença">+</button></div><i class="tr"></i><small>PRESENÇA</small><strong>PRE</strong></div>
+            <div class="no" data-a="for" style="left:15.8%;top:38.9%"><div class="num"><button type="button" class="menos" aria-label="Diminuir Força">−</button><input type="number" value="1" data-f="for" readonly tabindex="-1" aria-label="Força"><button type="button" class="mais" aria-label="Aumentar Força">+</button></div><i class="tr"></i><small>FORÇA</small><strong>FOR</strong></div>
+          </div>
+        </div>
+      </section>
+      <section class="etapa" id="et-origem" hidden>
+        <h2>Origem</h2>
+        <p style="margin:0">Quem seu agente era antes da Ordem. Abra uma caixa para ver os detalhes e escolha uma.</p>
+        <div class="escolhida">Origem escolhida: <b id="origem-atual">nenhuma</b></div>
+        <input type="search" id="busca-origem" placeholder="Buscar por nome, perícia ou habilidade…" style="margin-top:12px" aria-label="Buscar origem"><p class="vazio" id="cont-origem" style="margin:6px 0 0"></p>
+        <input type="hidden" data-f="origem">
+        <div class="caixa-form" id="form-origem" hidden>
+          <h3 id="fo-titulo">Nova origem própria</h3>
+          <div class="grid">
+            <label><span>Nome</span><input id="fo-nome"></label>
+            <label><span>Perícia treinada 1</span><select id="fo-p1"></select></label>
+            <label><span>Perícia treinada 2</span><select id="fo-p2"></select></label>
+            <label><span>Nome da habilidade</span><input id="fo-hab"></label>
+          </div>
+          <label><span>Descrição</span><textarea id="fo-desc"></textarea></label>
+          <label><span>Efeito da habilidade</span><textarea id="fo-efeito"></textarea></label>
+          <div class="acoes"><button type="button" class="solid" id="fo-salvar">Salvar origem</button><button type="button" id="fo-cancelar">Cancelar</button><button type="button" class="danger" id="fo-excluir" hidden>Excluir origem</button><span class="aviso" id="fo-aviso" role="status"></span></div>
+        </div>
+        <div class="origens" id="lista-origens"></div>
+      </section>
+      <section class="etapa" id="et-info" hidden>
+        <h2>Informações</h2>
+        <div class="foto-cria"><button type="button" class="avatar" aria-label="Escolher foto do agente"></button><span>Foto do agente (opcional)</span></div>
+        <div id="bloco-id">
+          <div class="grid"><label><span>Nome do personagem</span><input data-f="nome"></label><label><span>Idade</span><input type="number" min="0" data-f="idade"></label><label><span>Jogador</span><input data-f="jogador"></label></div>
+          <span class="rot" style="margin-top:14px">Classe</span>
+          <div class="classes"><button type="button" data-c="Combatente">Combatente</button><button type="button" data-c="Especialista">Especialista</button><button type="button" data-c="Ocultista">Ocultista</button></div>
+        </div>
+        <input type="hidden" data-f="criada" value="0">
+        <input type="hidden" data-f="foto" value="">
+        <input type="hidden" data-f="foto_src" value="">
+        <input type="file" id="arq-foto" accept="image/*" hidden>
+      </section>
+      <div class="acoes centro-b"><button type="button" id="et-ant">◀ Voltar</button><button type="button" class="solid" id="et-prox">Avançar ▶</button><span class="aviso" id="aviso-c" role="status"></span></div>
+      </div>
+      <section class="etapa caixa fechada" id="et-pericias">
+        <h2>Perícias</h2>
+        
+        <div class="pcab"><div class="per cab"><span>PERÍCIA</span><span>DADOS</span><span>TREINO</span><span>OUTROS</span><span>BÔNUS</span></div><div class="per cab"><span>PERÍCIA</span><span>DADOS</span><span>TREINO</span><span>OUTROS</span><span>BÔNUS</span></div></div>
+        <div id="tab-pericias"></div>
+      </section>
+      <section class="etapa caixa" id="et-condicao"><h2>Personagem</h2>
+        <div id="slot-id"></div>
+        <div id="slot-ficha"><span class="rot">Atributos · máximo 5</span></div>
+        <div class="cond-topo">
+          <input type="hidden" data-f="classe">
+          <label><span>NÍVEL <b id="nivel-txt">1</b> (aumenta PV, SAN e PE)</span><input type="range" min="1" max="20" value="1" data-f="nex_n"></label>
+          <label><span>NEX % (use os botões do topo)</span><input type="number" value="5" data-f="nex_pct" readonly></label>
+          <label><span>Patente</span><input data-f="patente" value="Recruta" list="patentes"><datalist id="patentes"><option value="Recruta"><option value="Operador"><option value="Agente Especial"><option value="Oficial de Operações"><option value="Agente de Elite"></datalist></label>
+        </div>
+        <div class="tiles">
+          <div class="tile"><small>DEFESA (10 + AGI + EQUIPAMENTO)</small><b id="defesa">10</b><input type="number" value="0" data-f="def_extra" aria-label="Bônus de defesa de equipamento"></div>
+          <div class="tile"><small>LIMITE DE PE POR TURNO</small><b id="lim-pe">1</b></div>
+        </div>
+        <p id="info-cond" class="vazio" style="margin:0 0 8px">Escolha uma classe para calcular PV, SAN e PE automaticamente. Sem classe, os máximos ficam livres para você editar.</p>
+        <p id="bonus-origem"></p>
+        
+        
+        
+        
+      </section>
+      <section class="caixa" id="box-habilidades"><h2>Habilidades</h2>
+        <div class="cards2" id="lista-hab"></div>
+        <button type="button" id="add-hab">+ Habilidade</button>
+        <input type="hidden" data-f="habilidades" value="[]">
+      </section>
+      <section class="caixa" id="box-itens"><h2>Itens</h2>
+        <div class="cards2" id="lista-itens"></div>
+        <button type="button" id="add-item">+ Item</button>
+        <input type="hidden" data-f="itens" value="[]">
+      </section>
+      <section class="caixa fechada" id="box-notas"><h2>Anotações</h2><textarea data-f="notas"></textarea></section>
+      <div class="acoes" id="acoes-ficha">
+        <button class="solid" id="salvar-f" type="button">Salvar ficha</button>
+        <button type="button" data-exp-atual="ordem1">⬇ Exportar ficha (JSON)</button>
+        <button class="danger" id="excluir-f" type="button">Excluir ficha</button>
+        <span class="aviso" id="aviso-f" role="status"></span>
+      </div>
+    </div>
+  </main>
+
+  <main class="painel" id="painel-m" hidden>
+    <aside>
+      <h2>Missões</h2>
+      <button class="solid" id="nova-m" type="button">Nova missão</button>
+      <ul class="lista cards" id="lista-m"></ul>
+      <p class="vazio" id="vazio-m">Nenhuma missão criada ainda.</p>
+    </aside>
+    <div class="sheet">
+      <button type="button" id="voltar-m" class="volta">◀ Missões</button>
+      <h2>Missão</h2>
+      <div class="capa-box"><div class="capa" id="m-capa"></div><div class="capa-btns"><button type="button" id="m-capa-btn">Adicionar capa</button><button type="button" id="m-capa-rm" class="danger" hidden>Remover capa</button></div><input type="file" id="arq-capa" accept="image/*" hidden></div>
+      <section><div class="grid" style="grid-template-columns:1fr">
+        <label><span>Nome da missão</span><input id="m-nome"></label>
+        <label><span>Descrição</span><textarea id="m-desc"></textarea></label>
+      </div></section>
+      <section id="m-agentes" hidden>
+        <h2>Agentes da missão</h2>
+        <ul class="membros" id="m-membros"></ul>
+        <p class="vazio" id="m-semagentes" style="margin:0 0 14px">Nenhum agente nesta missão.</p>
+        <div class="add"><select id="m-select" aria-label="Escolher ficha"></select><button type="button" id="m-add">Adicionar agente</button></div>
+      </section>
+      <p class="vazio" id="m-dica" style="margin:0 0 20px">Salve a missão para poder adicionar agentes a ela.</p>
+      <div class="acoes">
+        <button class="solid" id="salvar-m" type="button">Salvar missão</button>
+        <button class="danger" id="excluir-m" type="button">Excluir missão</button>
+        <span class="aviso" id="aviso-m" role="status"></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="tela-o2" hidden>
+  <div class="barra-topo">
+    <nav class="abas" aria-label="Seções"><button type="button" class="on" id="o2-aba-f">FICHAS</button><button type="button" id="o2-aba-m">MISSÕES</button></nav>
+    <span class="sistema-atual">Sistema: ORDEM 2 (playtest) · <button type="button" id="o2-trocar" style="padding:3px 10px;font-size:.8rem">Trocar</button></span>
+  </div>
+  <div id="o2-painel">
+    <section id="o2-lista" class="o2-sec">
+      <h2>Agentes · Ordem 2</h2>
+      <button type="button" class="solid" id="o2-novo">Novo agente</button>
+      <div class="transf"><button type="button" data-exp="ordem2">⬇ Exportar fichas</button><button type="button" data-imp>⬆ Importar fichas</button></div>
+      <ul class="lista cards" id="o2-cards"></ul>
+      <p class="vazio" id="o2-vazio">Nenhum agente criado ainda. Clique em Novo agente para começar.</p>
+      <p class="vazio" style="max-width:640px;margin:18px auto 0">Regras do playtest da Ordem 2 (Jambô) e fórmulas do gerador da comunidade. O livro ainda não foi lançado, então podem mudar.</p>
+    </section>
+    <section id="o2-cria" class="sheet tela-cria o2-sec" hidden>
+      <button type="button" id="o2-cancelar" class="volta">◀ Cancelar</button>
+      <h2 class="titulo-c">Criação de agente · Ordem 2</h2>
+      <nav class="etapas" id="o2-etapas" aria-label="Etapas da criação"></nav>
+      <div class="o2-passo" id="o2-passo"></div>
+      <div class="acoes centro-b"><button type="button" id="o2-ant">◀ Voltar</button><button type="button" class="solid" id="o2-prox">Avançar ▶</button><span class="aviso" id="o2-aviso-c" role="status"></span></div>
+    </section>
+    <section id="o2-ficha" class="tela-pronta" hidden>
+      <div class="cab-ficha">
+        <button type="button" id="o2-voltar" class="volta">◀ Agentes</button>
+        <button type="button" class="avatar" id="o2-avatar" aria-label="Trocar foto do agente"></button>
+        <h2 id="o2-nome">—</h2>
+        <p class="sub-topo" id="o2-sub"></p>
+        <div class="nivel-bar"><button type="button" id="o2-nv-menos" aria-label="Diminuir nível">▼</button><span class="mini">NÍVEL <b id="o2-nv">1</b></span><button type="button" class="solid" id="o2-nv-mais">▲ Subir de nível</button></div>
+        <button type="button" id="o2-refoto" class="mini-btn" hidden>Reenquadrar foto</button>
+        <button type="button" id="o2-rmfoto" class="mini-btn" hidden>Remover foto</button>
+      </div>
+      <div class="status" id="o2-status"></div>
+      <section class="caixa"><h2>Atributos</h2><div id="o2-c-attr"></div></section>
+      <section class="caixa fechada"><h2>Perícias</h2><div id="o2-c-per"></div></section>
+      <section class="caixa fechada"><h2>Recursos (PV e PD)</h2><div id="o2-c-rec"></div></section>
+      <section class="caixa"><h2>Perfil</h2><div id="o2-c-pf"></div></section>
+      <section class="caixa"><h2>Habilidades</h2><div class="cards2" id="o2-l-habs"></div><button type="button" class="o2add" data-k="habs">+ Habilidade</button></section>
+      <section class="caixa"><h2>Itens</h2><div class="cards2" id="o2-l-itens"></div><button type="button" class="o2add" data-k="itens">+ Item</button></section>
+      <section class="caixa"><h2>Relações</h2><div class="cards2" id="o2-l-rels"></div><button type="button" class="o2add" data-k="rels">+ Relação</button></section>
+      <section class="caixa fechada"><h2>Anotações</h2><textarea id="o2-notas"></textarea></section>
+      <div class="acoes" id="o2-acoes" style="justify-content:center;margin-bottom:30px"><button type="button" data-exp-atual="ordem2">⬇ Exportar ficha (JSON)</button><button type="button" class="danger" id="o2-excluir">Excluir ficha</button></div>
+    </section>
+    <section id="o2-m-lista" class="o2-sec" hidden>
+      <h2>Missões · Ordem 2</h2>
+      <button type="button" class="solid" id="o2-m-nova">Nova missão</button>
+      <ul class="lista cards" id="o2-m-cards"></ul>
+      <p class="vazio" id="o2-m-vazio">Nenhuma missão criada ainda.</p>
+    </section>
+    <section id="o2-m-det" class="sheet o2-sec" hidden style="max-width:860px">
+      <button type="button" id="o2-m-voltar" class="volta">◀ Missões</button>
+      <h2>Missão</h2>
+      <div class="capa-box"><div class="capa" id="o2-capa"></div><div class="capa-btns"><button type="button" id="o2-capa-btn">Adicionar capa</button><button type="button" id="o2-capa-rm" class="danger" hidden>Remover capa</button></div></div>
+      <section><div class="grid" style="grid-template-columns:1fr">
+        <label><span>Nome da missão</span><input id="o2-m-nome"></label>
+        <label><span>Descrição</span><textarea id="o2-m-desc"></textarea></label>
+      </div></section>
+      <section id="o2-m-ag" hidden>
+        <h2>Agentes da missão</h2>
+        <ul class="membros" id="o2-m-membros"></ul>
+        <p class="vazio" id="o2-m-sem" style="margin:0 0 14px">Nenhum agente nesta missão.</p>
+        <div class="add"><select id="o2-m-sel" aria-label="Escolher agente"></select><button type="button" id="o2-m-add">Adicionar agente</button></div>
+      </section>
+      <p class="vazio" id="o2-m-dica" style="margin:0 0 20px">Salve a missão para poder adicionar agentes a ela.</p>
+      <div class="acoes"><button type="button" class="solid" id="o2-m-salvar">Salvar missão</button><button type="button" class="danger" id="o2-m-excluir">Excluir missão</button><span class="aviso" id="o2-m-aviso" role="status"></span></div>
+    </section>
+  </div>
+  <input type="file" id="o2-arq" accept="image/*" hidden>
+  <input type="file" id="o2-arq-capa" accept="image/*" hidden>
+</div>
+<footer id="rodape" hidden aria-hidden="true"><div class="ticker"><div class="trilho">🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> 🎸 <span class="n1">SABRINA MR ANOMALIA</span> 🤘 <span class="n2">MIA XIBATA</span> 🔥 <b>CEDRIC CUZÃO</b> </div></div></footer>
+<button type="button" id="btn-som" class="som-btn" aria-label="Ligar ou desligar o som">🔊</button>
+<input type="file" id="transf-arq" accept=".json,application/json" hidden>
+<div id="transf-aviso" role="status" hidden></div>
+<div id="transf" hidden role="dialog" aria-label="Transferir fichas"><div class="crop-box"><h3 id="transf-titulo"></h3><p class="vazio" id="transf-texto" style="margin:0 0 10px"></p><textarea id="transf-json" aria-label="Conteúdo JSON"></textarea><div class="acoes" style="justify-content:center"><button type="button" class="solid" id="transf-ok"></button><button type="button" id="transf-arquivo">Escolher arquivo .json</button><button type="button" id="transf-fechar">Fechar</button></div></div></div>
+<div id="sel" hidden role="dialog" aria-label="Escolher fichas para exportar"><div class="crop-box"><h3>Exportar fichas</h3>
+<label><input type="checkbox" id="sel-todas"><span>Marcar todas</span></label><div id="sel-lista"></div>
+<label style="margin-bottom:14px"><input type="checkbox" id="sel-separado"><span>Um arquivo separado para cada ficha</span></label>
+<div class="acoes" style="justify-content:center"><button type="button" class="solid" id="sel-ok">Exportar</button><button type="button" id="sel-fechar">Cancelar</button></div></div></div>
+<div id="carregando">Conectando à sua conta…</div>
+<div id="crop" hidden role="dialog" aria-label="Enquadrar foto"><div class="crop-box"><h3>Enquadrar foto</h3><p class="vazio" style="margin:0 0 10px">Arraste a imagem para posicionar e use o zoom.</p><canvas id="crop-cv"></canvas><label><span>Zoom</span><input type="range" id="crop-zoom" min="100" max="400" value="100"></label><div class="acoes" style="justify-content:center"><button type="button" class="solid" id="crop-ok">Usar foto</button><button type="button" id="crop-cancel">Cancelar</button></div></div></div>
+<script src="akira.js"></script>
+</body>
+</html>
